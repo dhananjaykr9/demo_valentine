@@ -8,7 +8,7 @@ const NO_PHRASES = [
   "Nope, can't escape!",
   "You sure? 🥺",
   "Think again!",
-  "Atul won't stop! 💕",
+  "Vaishnavi won't stop! 💕",
   "Too slow! 😜",
   "Not an option!",
   "Forever means forever!",
@@ -154,9 +154,10 @@ const PromiseRequest = ({ onAccept }) => {
               transition={{ duration: 3, repeat: Infinity }}
               className="absolute inset-0 bg-gradient-to-tr from-[#FFB7C5] to-[#AD1457] blur-[35px] rounded-full"
             />
+            {/* ROUNDED GIF IMAGE */}
             <img
               src="/pinky-promise.gif"
-              className="w-full h-full pointer-events-none object-contain relative z-10 drop-shadow-xl"
+              className="w-full h-full pointer-events-none object-cover relative z-10 drop-shadow-xl rounded-3xl"
               alt="Pinky Swear Promise"
               onError={(e) => {
                 e.target.src = "/promise1.gif";
@@ -237,6 +238,7 @@ const PromiseRequest = ({ onAccept }) => {
             <AnimatePresence>
               {noCount >= 3 && (
                 <motion.p
+                  key="hint"
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
@@ -248,19 +250,19 @@ const PromiseRequest = ({ onAccept }) => {
             </AnimatePresence>
           </div>
 
-          {/* Branding Footer */}
-          <div className="mt-14 pt-6 border-t border-[#FFB7C5]/20 flex flex-col items-center">
+          {/* BRANDING FOOTER */}
+          <div className="mt-8 pt-8 border-t border-[#FFB7C5]/30 w-full flex flex-col items-center pb-2">
             <motion.div
               whileHover={{ scale: 1.1 }}
               className="bg-[#3E2723] p-2 rounded-full mb-2 shadow-lg border border-white/10"
             >
               <img
                 src="/logo-k.png"
-                alt="K"
-                className="w-6 h-6 object-contain"
+                className="w-7 h-7 object-contain"
+                alt="Kshanika Digital"
               />
             </motion.div>
-            <span className="text-[8px] text-[#ad1457]/30 tracking-[0.4em] uppercase font-black">
+            <span className="text-[8px] tracking-[0.4em] uppercase text-[#4A0E0E]/30 font-black">
               Kshanika Digital
             </span>
           </div>
